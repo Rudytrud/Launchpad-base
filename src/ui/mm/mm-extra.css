@@ -1,0 +1,42 @@
+/* Integration additions (not in the approved stylesheet): only layout glue for live components, using the approved tokens. */
+.mm-root{min-height:100vh;display:flex;flex-direction:column}
+.mm-root main{flex:1}
+.mm-root .mm-wallet-list{display:grid;gap:10px;margin:6px 0 14px}
+.mm-root .mm-viewer{position:relative;border-radius:12px;overflow:hidden;background:#aeb3b8;aspect-ratio:1/1;max-height:530px}
+.mm-root .mm-viewer canvas{display:block;width:100%!important;height:100%!important}
+.mm-root .mm-chart{margin-top:16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#0d1c2b}
+.mm-root .mm-skeleton{background:linear-gradient(90deg,#132335,#1b2f45,#132335);background-size:200% 100%;animation:mm-shimmer 1.4s linear infinite;border-radius:8px}
+@keyframes mm-shimmer{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.mm-root .mm-skeleton{animation:none}}
+/* Mobile QC (Dec 17): iOS safe areas (viewport-fit=cover) and 44px minimum touch targets on phones. */
+.mm-root .mm-navwrap{padding-left:max(5%,env(safe-area-inset-left));padding-right:max(5%,env(safe-area-inset-right))}
+.mm-root .mm-footer-inner{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.mm-root .mm-toast{bottom:calc(20px + env(safe-area-inset-bottom))}
+@media(max-width:800px){
+  .mm-root .mm-menu{min-width:44px;min-height:44px}
+  .mm-root .mm-wallet{min-height:44px}
+  .mm-root .mm-btn-small{min-height:44px}
+  .mm-root .mm-back{min-height:44px}
+  .mm-root .mm-footer-inner a{display:inline-flex;align-items:center;min-height:44px}
+  .mm-root .mm-close{min-width:44px;min-height:44px}
+  .mm-root .mm-swatch{width:44px;height:44px}
+  .mm-root summary{min-height:44px;display:flex;align-items:center}
+}
+/* deck slot controls keep the approved 25px look; arrows sit above the × hit area so a tap on a visible arrow never removes a card; the approved 25px look; an invisible hit area brings each to 44px inside the slot, above the name bar */
+@media(max-width:800px){
+  .mm-root .mm-slot .mm-remove{z-index:3}
+  .mm-root .mm-slot .mm-remove::after{content:"";position:absolute;inset:-4px -4px -15px -15px}
+  .mm-root .mm-slot-order{z-index:4}
+  .mm-root .mm-slot-order button{position:relative}
+  .mm-root .mm-slot-order button::after{content:"";position:absolute;inset:0 -5px -9px -3px}
+  .mm-root .mm-slot-order button:last-child::after{inset:0 -3px -9px -5px}
+  .mm-root .mm-tab,.mm-root .mm-brand,.mm-root .mm-section-head .mm-btn{min-height:44px}
+  .mm-root .mm-btn.mm-btn-small{min-height:44px;min-width:44px}
+  .mm-root .mm-root input[type=color],.mm-root input[type=color][type=color]{min-width:44px;height:44px;min-height:44px}
+  .mm-root .mm-xc-pager.mm-xc-pager{height:auto}
+  .mm-root .mm-xc-pager .mm-btn.mm-btn{min-height:44px;min-width:44px}
+  .mm-root .mm-create-viewer .stage__rot.stage__rot{width:44px;height:44px}
+  .mm-root .mm-launch .linkbtn.linkbtn,.mm-root .mm-xc-linkbtn.mm-xc-linkbtn{min-height:44px;display:inline-flex;align-items:center}
+}
+.mm-root .mm-viewer .mm-viewer-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transition:opacity .35s}
+.mm-root .mm-viewer .viewer3d.is-loaded ~ .mm-viewer-art{opacity:0}
